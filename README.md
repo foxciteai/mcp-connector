@@ -14,7 +14,7 @@ The connector is designed to be run as an npx executable directly from your Clau
 
 ### 1. Get an API Key
 
-Generate an API Key from your [Foxcite Dashboard](https://foxcite.com).
+Generate an API Key from your [Foxcite Dashboard](https://app.foxcite.com).
 
 ### 2. Connect Your Agent Client
 

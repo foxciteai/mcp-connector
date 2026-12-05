@@ -1,6 +1,6 @@
 {
   "name": "@foxcite/mcp-connector",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "mcpName": "com.foxcite/mcp",
   "description": "A transparent MCP proxy that connects Claude Desktop to Foxcite's remote SSE endpoint natively",
   "main": "index.js",
