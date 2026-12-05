@@ -1,6 +1,7 @@
 {
   "name": "@foxcite/mcp-connector",
-  "version": "1.0.6",
+  "version": "1.0.7",
+  "mcpName": "com.foxcite/mcp",
   "description": "A transparent MCP proxy that connects Claude Desktop to Foxcite's remote SSE endpoint natively",
   "main": "index.js",
   "type": "module",
@@ -14,5 +15,10 @@
     "@modelcontextprotocol/sdk": "^1.6.0"
   },
   "author": "Foxcite",
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/foxciteai/mcp-connector.git"
+  },
+  "homepage": "https://foxcite.com"
 }

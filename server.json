@@ -1,0 +1,47 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.foxcite/mcp",
+  "title": "Foxcite",
+  "description": "AI search visibility: scan ChatGPT, Claude, Gemini and Perplexity for brand citations and gaps.",
+  "websiteUrl": "https://foxcite.com",
+  "repository": {
+    "url": "https://github.com/foxciteai/mcp-connector",
+    "source": "github"
+  },
+  "version": "1.0.7",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.foxcite.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer token with your Foxcite API key, e.g. 'Bearer fc_live_...'",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@foxcite/mcp-connector",
+      "version": "1.0.7",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "FOXCITE_API_KEY",
+          "description": "Your Foxcite API key (fc_live_...), from the Foxcite dashboard",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "FOXCITE_MCP_URL",
+          "description": "Optional override of the Foxcite MCP endpoint, for self-hosted deployments",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}

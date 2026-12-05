@@ -4,7 +4,9 @@
 
 A transparent Model Context Protocol (MCP) proxy that natively connects Claude Desktop (and other MCP-compatible clients) directly to your [Foxcite](https://foxcite.com) AEO data.
 
-With this connector, you can leverage [ai search visibility for agencies](https://foxcite.com/features) by asking Claude to "analyze my brand's AI visibility," "check my latest citation gaps," or "run a new audit for [query]"—and Claude will seamlessly interface with your Foxcite workspace.
+With this connector, you can leverage [answer engine optimization](https://foxcite.com) by asking Claude to "analyze my brand's AI visibility," "check my latest citation gaps," or "run a new audit for [query]"—and Claude will seamlessly interface with your Foxcite workspace.
+
+Foxcite is listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.foxcite/mcp) as `com.foxcite/mcp`.
 
 ## Installation & Configuration
 
@@ -18,7 +20,13 @@ Generate an API Key from your [Foxcite Dashboard](https://foxcite.com).
 
 #### Option A: Direct Streamable HTTP (Recommended for Claude Code, Cursor, Codex)
 
-Add Foxcite directly without a proxy binary:
+Add Foxcite directly without a proxy binary. In Claude Code:
+
+```bash
+claude mcp add --transport http foxcite https://api.foxcite.com/mcp --header "Authorization: Bearer fc_live_..."
+```
+
+Or in any client's JSON config:
 
 ```json
 {
@@ -67,7 +75,7 @@ Fully quit and restart Claude Desktop (or reload MCP servers in Cursor / Claude 
 
 Once connected, your agent has access to 19 focused tools:
 
-- **`run_scan`**: Run a live multi-engine AI search scan (ChatGPT, Claude, Gemini, Perplexity, Google AI Overviews, Grok) with zero-setup `domain` + `query` or an existing `brand_id`, returning full responses, cited URLs, uncited consulted sources, and SERP questions.
+- **`run_scan`**: Run a live multi-engine AI search scan (ChatGPT, Claude, Gemini, Perplexity, Google AI Overviews, Grok) with zero-setup `domain` + `query` or an existing `brand_id`, returning full responses, cited URLs, uncited consulted sources, and SERP questions. Costs 2 credits per engine for ChatGPT and Gemini, 3 for Claude, 4 for Perplexity and Google AI Overviews, and 6 for Grok.
 - **`get_scan`**: Retrieve full scan evidence and per-engine responses for a `scan_id` or a brand's latest scan, with what each engine searched, the pages it got back in rank order, and whether the brand was among them (`is_found`).
 - **`get_visibility`**: Fetch the brand's AI Visibility Score (AVS) and competitive citation gaps showing which competitor domains and URLs won missing queries.
 - **`manage_brand`**: List brands, create a brand, add competitors, or track/untrack daily queries.
@@ -80,7 +88,7 @@ Once connected, your agent has access to 19 focused tools:
 - **`get_experiments`**: List a brand's change experiments, or pass `experiment_id` for every reading's per-group mention rates.
 - **`cancel_experiment`**: Stop an experiment's further readings and their credit charges.
 - **`manage_facts`**: Add (one at a time or in bulk), list and retire a brand's verified facts; review the AI answers that contradict them and mark them fixed or not a problem; switch the after-scan check (1 credit per checked scan) on or off.
-- **`action_plans`**: Action plans: what a competitor's cited page does that wins an AI answer, and what to change to be cited instead. `create` (from a scan's engine answer and one cited page; 10 credits, `dry_run` for the quote; a plan already made for that answer and page comes back at no charge), `list`, and `get` (poll until it's written).
+- **`action_plans`**: Action plans: what a competitor's cited page does that wins an AI answer, and what to change to be cited instead. `create` compares one engine's answer and one cited page with a page on the brand's own site (`brand_page_url`, or else a brand page the answer cited or the engine read, or else the homepage). It costs 10 credits, refunded if the run fails (`dry_run` gives the quote), and a plan already made for that answer and page comes back at no charge. `list` shows the brand's plans and `get` polls until one is written.
 - **`get_history`**: A brand's AI visibility over time: cited and named rates against the previous window, a day or week trend, each query's rates and direction (weakest first), each engine's rates, and recent scan ids. Filter by query or engine. No credits.
 - **`get_traffic`**: Visits AI assistants (ChatGPT, Perplexity, Gemini, Claude, Copilot and others) sent a brand's website, from its linked Google Analytics 4 property: sessions and key events against the previous window, each engine's numbers, a daily trend, and the landing pages AI sent visits to, marked with whether Foxcite's scans saw engines cite them. Counts are a floor (referrer-less app visits and Google AI Overviews clicks can't be separated). No credits.
 - **`monitoring`**: See and change a brand's scheduled monitoring: daily checks on or off (paid plans), which engines run, and the projected credits per day and per 30 days against your balance. Track or untrack queries with `manage_brand`.
