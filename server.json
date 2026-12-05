@@ -27,7 +27,7 @@
     {
       "registryType": "npm",
       "identifier": "@foxcite/mcp-connector",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "transport": { "type": "stdio" },
       "environmentVariables": [
         {
