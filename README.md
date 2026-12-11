@@ -78,7 +78,7 @@ Once connected, your agent has access to 19 focused tools:
 - **`run_scan`**: Run a live multi-engine AI search scan (ChatGPT, Claude, Gemini, Perplexity, Google AI Overviews, Grok) with zero-setup `domain` + `query` or an existing `brand_id`, returning full responses, cited URLs, uncited consulted sources, and SERP questions. Costs 2 credits per engine for ChatGPT and Gemini, 3 for Claude, 4 for Perplexity and Google AI Overviews, and 6 for Grok.
 - **`get_scan`**: Retrieve full scan evidence and per-engine responses for a `scan_id` or a brand's latest scan, with what each engine searched, the pages it got back in rank order, and whether the brand was among them (`is_found`).
 - **`get_visibility`**: Fetch the brand's AI Visibility Score (AVS) and competitive citation gaps showing which competitor domains and URLs won missing queries.
-- **`manage_brand`**: List brands, create a brand, add competitors, or track/untrack daily queries.
+- **`manage_brand`**: List brands, create a brand, add competitors, track/untrack daily queries, or delete a brand you own (`delete` with `dry_run: true` to preview, then `confirm: true`; frees the plan's brand slot, and the brand's public report links stop working).
 - **`site_inspect`**: Inspect any public site or winning competitor URL (`search`, `timeline`, `history` via Wayback Machine, `snapshot` for live title/H1/canonical/JSON-LD).
 - **`keyword_research`**: List tracked keywords, get PAA suggestions, fetch volume/CPC metrics, or score keyword opportunities.
 - **`get_audit_context`**: Retrieve verified `BrandFact` memory, recurring Google SERP questions, recent citation drops, alerts, past playbooks, and open wrong facts (AI answers that contradict a verified fact).
